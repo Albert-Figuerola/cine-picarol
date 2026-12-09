@@ -5,6 +5,7 @@ import com.albert.cinepicarol.user.command.request.CreateUserRequest
 import com.albert.cinepicarol.user.command.usecase.CreateUserUseCase
 import com.albert.cinepicarol.user.domain.User
 import com.albert.cinepicarol.user.domain.UserRole
+import com.albert.cinepicarol.user.domain.UserStatus
 import com.albert.cinepicarol.user.exception.UserAlreadyExistsException
 import com.albert.cinepicarol.user.port.PasswordEncoderPort
 import com.albert.cinepicarol.user.port.UserPort
@@ -46,6 +47,8 @@ class CreateUserUseCaseTest {
         assertEquals(request.lastName, result.lastName)
         assertEquals(request.email, result.email)
         assertEquals(encodedPassword, result.passwordHash)
+        assertEquals(UserRole.USER, result.role)
+        assertEquals(UserStatus.PENDING_VERIFICATION, result.status)
 
         verify(userPort).findByEmail(request.email)
         verify(passwordEncoderPort).encode(request.password)
@@ -83,6 +86,7 @@ class CreateUserUseCaseTest {
         email = "amartinez@gmail.com",
         passwordHash = "encoded-password",
         role = UserRole.USER,
+        status = UserStatus.PENDING_VERIFICATION,
         createdAt = LocalDateTime.now(),
         updatedAt = LocalDateTime.now()
     )

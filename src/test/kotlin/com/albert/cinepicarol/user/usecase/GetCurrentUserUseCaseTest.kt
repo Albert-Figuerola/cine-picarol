@@ -3,6 +3,7 @@ package com.albert.cinepicarol.user.usecase
 import com.albert.cinepicarol.user.query.usecase.GetCurrentUserUseCase
 import com.albert.cinepicarol.user.domain.User
 import com.albert.cinepicarol.user.domain.UserRole
+import com.albert.cinepicarol.user.domain.UserStatus
 import com.albert.cinepicarol.user.exception.UserNotFoundException
 import com.albert.cinepicarol.user.port.UserPort
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -53,6 +54,7 @@ class GetCurrentUserUseCaseTest {
         email = "amartinez@gmail.com",
         passwordHash = "encoded-password",
         role = UserRole.USER,
+        status = UserStatus.ACTIVE,
         createdAt = LocalDateTime.now(),
         updatedAt = LocalDateTime.now()
     )

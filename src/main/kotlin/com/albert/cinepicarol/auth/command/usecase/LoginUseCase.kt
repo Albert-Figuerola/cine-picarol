@@ -4,6 +4,7 @@ import com.albert.cinepicarol.auth.command.model.LoginCommand
 import com.albert.cinepicarol.auth.domain.LoginResult
 import com.albert.cinepicarol.auth.exception.InvalidCredentialsException
 import com.albert.cinepicarol.auth.port.TokenPort
+import com.albert.cinepicarol.user.domain.UserStatus
 import com.albert.cinepicarol.user.port.PasswordEncoderPort
 import com.albert.cinepicarol.user.port.UserPort
 import org.springframework.stereotype.Service
@@ -15,14 +16,18 @@ class LoginUseCase (
     private val tokenPort: TokenPort
 ) {
 
-    fun execute(request: LoginCommand) : LoginResult {
-        val user = userPort.findByEmail(request.email)
+    fun execute(command: LoginCommand) : LoginResult {
+        val user = userPort.findByEmail(command.email)
             ?: throw InvalidCredentialsException()
 
         val passwordMatches = passwordEncoderPort.matches(
-            request.password,
+            command.password,
             user.passwordHash
         )
+
+        if (user.status != UserStatus.ACTIVE) {
+            throw InvalidCredentialsException()
+        }
 
         if (!passwordMatches) {
             throw InvalidCredentialsException()

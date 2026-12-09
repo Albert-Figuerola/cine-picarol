@@ -10,6 +10,7 @@ import com.albert.cinepicarol.user.command.usecase.UpdateCurrentUserUseCase
 import com.albert.cinepicarol.user.controller.UserController
 import com.albert.cinepicarol.user.domain.User
 import com.albert.cinepicarol.user.domain.UserRole
+import com.albert.cinepicarol.user.domain.UserStatus
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.kotlin.any
@@ -105,6 +106,7 @@ class UserControllerSecurityTest {
         email = "amartinez@gmail.com",
         passwordHash = "encoded-password",
         role = UserRole.USER,
+        status = UserStatus.ACTIVE,
         createdAt = LocalDateTime.now(),
         updatedAt = LocalDateTime.now()
     )

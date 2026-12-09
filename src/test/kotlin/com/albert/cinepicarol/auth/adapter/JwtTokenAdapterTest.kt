@@ -3,6 +3,7 @@ package com.albert.cinepicarol.auth.adapter
 import com.albert.cinepicarol.config.JwtProperties
 import com.albert.cinepicarol.user.domain.User
 import com.albert.cinepicarol.user.domain.UserRole
+import com.albert.cinepicarol.user.domain.UserStatus
 import org.junit.jupiter.api.Test
 import java.time.LocalDateTime
 import java.util.UUID
@@ -69,13 +70,17 @@ class JwtTokenAdapterTest {
         assertFalse(jwtTokenAdapter.isValid(""))
     }
 
-    private fun createUser(role: UserRole = UserRole.USER) = User(
+    private fun createUser(
+        role: UserRole = UserRole.USER,
+        status: UserStatus = UserStatus.ACTIVE
+    ) = User(
         id = UUID.randomUUID(),
         firstName = "Albert",
         lastName = "Martinez",
         email = "amartinez@gmail.com",
         passwordHash = "encoded-password",
         role = role,
+        status = status,
         createdAt = LocalDateTime.now(),
         updatedAt = LocalDateTime.now(),
     )

@@ -11,6 +11,7 @@ internal fun User.toEntity(): UserEntity =
         email = email,
         passwordHash = passwordHash,
         role = role,
+        status = status,
         createdAt = createdAt,
         updatedAt = updatedAt
     )

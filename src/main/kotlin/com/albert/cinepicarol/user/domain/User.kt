@@ -5,11 +5,12 @@ import java.util.UUID
 
 data class User (
     val id: UUID,
-    var firstName: String,
-    var lastName: String,
+    val firstName: String,
+    val lastName: String,
     val email: String,
     val passwordHash: String,
     val role: UserRole,
+    val status: UserStatus,
     val createdAt: LocalDateTime,
     val updatedAt: LocalDateTime
 )

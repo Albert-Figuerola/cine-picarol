@@ -8,6 +8,7 @@ import com.albert.cinepicarol.auth.exception.InvalidCredentialsException
 import com.albert.cinepicarol.auth.port.TokenPort
 import com.albert.cinepicarol.user.domain.User
 import com.albert.cinepicarol.user.domain.UserRole
+import com.albert.cinepicarol.user.domain.UserStatus
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito.verifyNoInteractions
@@ -128,6 +129,7 @@ class AuthControllerTest {
         email = "amartinez@gmail.com",
         passwordHash = "encoded-password",
         role = UserRole.USER,
+        status = UserStatus.ACTIVE,
         createdAt = LocalDateTime.now(),
         updatedAt = LocalDateTime.now()
     )

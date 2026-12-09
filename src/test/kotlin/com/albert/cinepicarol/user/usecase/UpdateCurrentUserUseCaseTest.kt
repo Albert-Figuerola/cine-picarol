@@ -4,6 +4,7 @@ import com.albert.cinepicarol.user.command.model.UpdateUserCommand
 import com.albert.cinepicarol.user.command.usecase.UpdateCurrentUserUseCase
 import com.albert.cinepicarol.user.domain.User
 import com.albert.cinepicarol.user.domain.UserRole
+import com.albert.cinepicarol.user.domain.UserStatus
 import com.albert.cinepicarol.user.exception.UserNotFoundException
 import com.albert.cinepicarol.user.port.UserPort
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -123,6 +124,7 @@ class UpdateCurrentUserUseCaseTest {
         email = "amartinez@gmail.com",
         passwordHash = "encoded-password",
         role = UserRole.USER,
+        status = UserStatus.ACTIVE,
         createdAt = LocalDateTime.now(),
         updatedAt = LocalDateTime.now()
     )

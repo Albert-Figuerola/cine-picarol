@@ -9,11 +9,11 @@
 
     <include file="db/changelog/changes/001-initial-schema.xml"/>
     <include file="db/changelog/changes/002-create-movie-table.xml"/>
-    <include file="db/changelog/changes/003-add-release-year-to-movie.xml"/>
-    <include file="db/changelog/changes/004-create-users-table.xml"/>
-    <include file="db/changelog/changes/005-rename-movie-table-to-movies.xml"/>
-    <include file="db/changelog/changes/006-create-rooms-table.xml"/>
-    <include file="db/changelog/changes/007-add-audit-user-columns.xml"/>
-    <include file="db/changelog/changes/008-create-seats-table.xml"/>
+    <include file="db/changelog/changes/003-create-users-table.xml"/>
+    <include file="db/changelog/changes/004-rename-movie-table-to-movies.xml"/>
+    <include file="db/changelog/changes/005-create-rooms-table.xml"/>
+    <include file="db/changelog/changes/006-add-audit-user-columns.xml"/>
+    <include file="db/changelog/changes/007-create-seats-table.xml"/>
+    <include file="db/changelog/changes/008-add-user-status.xml"/>
 
 </databaseChangeLog>

@@ -29,6 +29,7 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPat
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 import java.time.LocalDateTime
 import com.albert.cinepicarol.user.command.model.UpdateUserCommand
+import com.albert.cinepicarol.user.domain.UserStatus
 import org.mockito.kotlin.eq
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch
 import java.util.UUID
@@ -354,6 +355,7 @@ class UserControllerTest() {
         email = "amartinez@gmail.com",
         passwordHash = "encoded-password",
         role = UserRole.USER,
+        status = UserStatus.ACTIVE,
         createdAt = LocalDateTime.now(),
         updatedAt = LocalDateTime.now()
     )

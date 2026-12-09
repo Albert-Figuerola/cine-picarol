@@ -7,10 +7,13 @@ import com.albert.cinepicarol.auth.exception.InvalidCredentialsException
 import com.albert.cinepicarol.auth.port.TokenPort
 import com.albert.cinepicarol.user.domain.User
 import com.albert.cinepicarol.user.domain.UserRole
+import com.albert.cinepicarol.user.domain.UserStatus
 import com.albert.cinepicarol.user.port.PasswordEncoderPort
 import com.albert.cinepicarol.user.port.UserPort
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.EnumSource
 import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
@@ -83,6 +86,30 @@ class LoginUseCaseTest {
         verifyNoInteractions(tokenPort)
     }
 
+    @ParameterizedTest
+    @EnumSource(
+        value = UserStatus::class,
+        mode = EnumSource.Mode.EXCLUDE,
+        names = ["ACTIVE"]
+    )
+    fun `should reject login when user is not active`(status: UserStatus) {
+        val request = loginRequest()
+        val user = createUser().copy(status = status)
+
+        whenever(userPort.findByEmail(request.email))
+            .thenReturn(user)
+        whenever(passwordEncoderPort.matches(request.password, user.passwordHash))
+            .thenReturn(true)
+
+        assertThrows<InvalidCredentialsException> {
+            loginUseCase.execute(request.toCommand())
+        }
+
+        verify(userPort).findByEmail(request.email)
+        verify(passwordEncoderPort).matches(request.password, user.passwordHash)
+        verifyNoInteractions(tokenPort)
+    }
+
     private fun loginRequest() = LoginRequest(
         email = "amartinez@gmail.com",
         password = "M@rtinez1985!"
@@ -95,6 +122,7 @@ class LoginUseCaseTest {
         email = "amartinez@gmail.com",
         passwordHash = "encoded-password",
         role = UserRole.USER,
+        status = UserStatus.ACTIVE,
         createdAt = LocalDateTime.now(),
         updatedAt = LocalDateTime.now()
     )
